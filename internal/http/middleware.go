@@ -139,7 +139,7 @@ func normalizeRoute(mux *http.ServeMux, r *http.Request) string {
 	if pattern == "" {
 		_, pattern = mux.Handler(r)
 	}
-	if pattern == "" {
+	if pattern == "" || pattern == "/" {
 		return r.URL.Path
 	}
 	if idx := strings.IndexByte(pattern, ' '); idx >= 0 && idx+1 < len(pattern) {
